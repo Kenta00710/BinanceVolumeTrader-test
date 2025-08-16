@@ -1,0 +1,69 @@
+general:
+  environment: "development"
+  log_level: "INFO"
+  timezone: "UTC"
+
+# Target symbol (single symbol only)
+symbol: "BTCUSDT"
+
+# Time window settings
+window:
+  size_ms: 100 # Window size (100ms)
+  late_allow_ms: 50 # Late event tolerance (50ms)
+
+# Price measurement settings
+measurement:
+  horizons_ms: [1000, 5000, 10000, 20000, 60000, 120000] # Forward measurement horizons
+  align_tolerance_ms: 5 # Time alignment tolerance
+  price_type: "book_mid" # Price type: book_mid/book_ask/book_bid/last_trade
+  baseline_method: "vwap" # Baseline price method: vwap/last/mid/first
+
+# Trigger conditions
+triggers:
+  # Skew condition
+  skew_min_ratio: 2 # Minimum skew ratio (dominant/weak side)
+
+  # Volume conditions
+  min_qty: 100 # Minimum quantity (BTC for BTCUSDT)
+  min_notional_usd: 13000000 # Minimum notional (USD) - 0 to disable
+
+# WebSocket settings
+websocket:
+  url: "wss://fstream.binance.com/stream"
+  heartbeat_interval_sec: 10 # Heartbeat interval
+  ping_timeout_sec: 30 # Ping response timeout
+  close_timeout_sec: 10 # Connection close timeout
+  max_queue_size: 200000 # Maximum message queue size
+
+  # Reconnection settings
+  reconnect:
+    backoff_ms: [500, 1000, 2000, 5000, 10000] # Backoff intervals
+    max_attempts: -1 # Max reconnection attempts (-1 = unlimited)
+
+# Time synchronization
+time_sync:
+  sync_interval_sec: 300 # Server time sync interval (5 minutes)
+  api_url: "https://fapi.binance.com"
+
+# Storage settings
+storage:
+  output_dir: "./data/records" # Output directory for CSV files
+  format: "csv" # Output format
+  compression: null # Compression (null/gzip/bz2)
+
+  # File rotation
+  rotation:
+    interval_sec: 300 # Rotation interval (5 minutes)
+    max_files_per_symbol: 288 # Max files per symbol (24 hours)
+    cleanup_on_start: true # Clean old files on startup
+
+# Monitoring and metrics
+monitoring:
+  metrics_http_port: 9108 # Prometheus metrics port
+  health_check_port: 9109 # Health check port
+
+  # Alert thresholds
+  alerts:
+    max_processing_latency_ms: 50 # Max processing latency
+    min_events_per_sec: 10 # Minimum event rate
+    max_queue_utilization: 0.8 # Max queue utilization

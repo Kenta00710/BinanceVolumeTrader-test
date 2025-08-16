@@ -1,0 +1,67 @@
+general:
+  environment: "development"
+  log_level: "INFO"
+  timezone: "UTC"
+
+# Target symbol (single symbol only)
+symbol: "BTCUSDT"
+
+# Processing settings for optimized performance
+processing:
+  aggregation:
+    window_ms: 100  # 100ms window
+    late_allow_ms: 50  # Allow 50ms late events
+  
+# Price measurement settings - optimized for speed
+measurement:
+  horizons_ms: [50, 100, 250, 500]
+  cache_size: 5000  # Increased cache for better hit rate
+  align_tolerance_ms: 50  # Relaxed tolerance
+  fallback_tolerance_ms: 1000  # Fallback to 1 second
+  price_type: "book_mid"
+  baseline_method: "vwap"
+
+# Trigger conditions - reasonable test values
+triggers:
+  skew_min_ratio: 2.0  # Lower threshold for testing
+  min_qty: 0.5  # 0.5 BTC for testing
+  min_notional_usd: 50000  # $50k for testing
+
+# WebSocket settings
+websocket:
+  url: "wss://fstream.binance.com/stream"
+  heartbeat_interval_sec: 10
+  ping_timeout_sec: 30
+  close_timeout_sec: 10
+  max_queue_size: 200000
+  
+  reconnect:
+    backoff_ms: [500, 1000, 2000, 5000, 10000]
+    max_attempts: -1
+
+# Time synchronization
+time_sync:
+  sync_interval_sec: 300
+  api_url: "https://fapi.binance.com"
+  use_offset: true  # Enable time offset correction
+
+# Storage settings
+storage:
+  output_dir: "./data/test_optimized"
+  format: "csv"
+  compression: null
+  
+  rotation:
+    interval_sec: 300
+    max_files_per_symbol: 288
+    cleanup_on_start: true
+
+# Monitoring and metrics
+monitoring:
+  metrics_http_port: 9108
+  health_check_port: 9109
+  
+  alerts:
+    max_processing_latency_ms: 100  # Target: 100ms latency
+    min_events_per_sec: 10
+    max_queue_utilization: 0.8

@@ -1,0 +1,72 @@
+general:
+  environment: "development"
+  log_level: "INFO"
+  timezone: "UTC"
+
+# Target symbol
+symbol: "BTCUSDT"
+
+# Time window settings
+window:
+  size_ms: 100
+  late_allow_ms: 50
+
+# Price measurement settings
+measurement:
+  horizons_ms: [50, 100, 250, 500]
+  align_tolerance_ms: 50
+  price_type: "book_mid"
+  baseline_method: "vwap"
+
+# BALANCED TRIGGER CONDITIONS FOR STATISTICAL ANALYSIS
+# 目標: 1時間あたり100-500トリガー（統計的に有意なサンプル数）
+triggers:
+  # Skew condition
+  skew_min_ratio: 1.8 # 64/36 split (やや偏った取引)
+  
+  # Volume conditions - BALANCED
+  min_qty: 0.5 # 0.5 BTC (約$60,000)
+  min_notional_usd: 50000 # $50,000
+  
+  # これにより期待されるトリガー頻度:
+  # - 静かな時間帯: 50-100回/時間
+  # - 通常時間帯: 100-300回/時間  
+  # - 活発な時間帯: 300-500回/時間
+
+# WebSocket settings
+websocket:
+  url: "wss://fstream.binance.com/stream"
+  heartbeat_interval_sec: 10
+  ping_timeout_sec: 30
+  close_timeout_sec: 10
+  max_queue_size: 200000
+  
+  reconnect:
+    backoff_ms: [500, 1000, 2000, 5000, 10000]
+    max_attempts: -1
+
+# Time synchronization
+time_sync:
+  sync_interval_sec: 300
+  api_url: "https://fapi.binance.com"
+
+# Storage settings
+storage:
+  output_dir: "./data/analysis" # 分析用ディレクトリ
+  format: "csv"
+  compression: null
+  
+  rotation:
+    interval_sec: 300 # 5分ごとにローテーション
+    max_files_per_symbol: 288 # 24時間分
+    cleanup_on_start: true
+
+# Monitoring
+monitoring:
+  metrics_http_port: 9108
+  health_check_port: 9109
+  
+  alerts:
+    max_processing_latency_ms: 100
+    min_events_per_sec: 10
+    max_queue_utilization: 0.9

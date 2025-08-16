@@ -1,0 +1,54 @@
+# Test configuration for SUIUSDT
+general:
+  log_level: "INFO"
+  log_format: "console"
+  debug: false
+
+symbol: "SUIUSDT"
+
+window:
+  size_ms: 100
+  late_allow_ms: 50
+
+measurement:
+  horizons_ms: [1000, 5000, 10000, 20000, 60000, 120000]
+  align_tolerance_ms: 5
+  price_type: "book_mid"
+  baseline_method: "vwap"
+
+# Lower trigger thresholds for testing SUIUSDT
+triggers:
+  skew_min_ratio: 2.5 # Very low ratio for frequent triggers
+  min_qty: 1000000 # 100 SUI for very frequent triggers
+  min_notional_usd: 300000 # $5k for very frequent triggers
+
+websocket:
+  url: "wss://fstream.binance.com/stream"
+  heartbeat_interval_sec: 10
+  ping_timeout_sec: 30
+  close_timeout_sec: 10
+  max_queue_size: 200000
+  reconnect:
+    backoff_ms: [500, 1000, 2000, 5000, 10000]
+    max_attempts: -1
+
+time_sync:
+  sync_interval_sec: 300
+  api_url: "https://fapi.binance.com"
+
+storage:
+  output_dir: "./data/records"
+  format: "csv"
+  compression: null
+  rotation:
+    interval_sec: 300
+    max_files_per_symbol: 288
+    cleanup_on_start: true
+
+monitoring:
+  metrics_http_port: 9108
+  health_check_port: 9109
+  alerts:
+    max_processing_latency_ms: 50
+    min_events_per_sec: 10
+    max_queue_utilization: 0.8
